@@ -4,4 +4,4 @@ dist/
 .env
 .DS_Store
 twinlink-upload-*.zip
-twinlink-update.zip
+twinlink-update*.zip

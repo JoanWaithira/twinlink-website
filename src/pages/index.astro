@@ -10,9 +10,10 @@ import { Image } from 'astro:assets';
 // Real screenshots of the live demos (src/assets/demos/).
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/demos/*.png', { eager: true });
 const shotFor = (name?: string) => name ? Object.entries(shots).find(([p]) => p.endsWith(`/${name}.png`))?.[1].default : undefined;
-const demos = byType('twin').filter((d) => d.demo);
+// Live demos to try on the home page (earlier prototypes stay in Explore).
+const demos = byType('twin').filter((d) => d.demo && d.status !== 'Earlier prototype');
 // Our own films (public/media/), shown as silent loops; click for the full video.
-const filmOrder = ['data-space-and-data-labs', 'aadorp-energy-retrofit-dashboard', 'building-level-digital-twin', 'area-redesign-twin', 'wind-farm-twin', 'esdl-energy-system-editor'];
+const filmOrder = ['aadorp-energy-twin', 'aadorp-development-planner', 'airtouch-hand-gestures', 'data-space-and-data-labs', 'building-level-digital-twin', 'area-redesign-twin', 'wind-farm-twin', 'esdl-energy-system-editor'];
 const films = items.filter((i) => i.clip).sort((a, b) => (filmOrder.indexOf(a.id) + 1 || 99) - (filmOrder.indexOf(b.id) + 1 || 99));
 // Introduction video (YouTube, opens with sound): twinlink.eu | Digital Twins in Action: Almelo Pilot.
 const HERO_VIDEO = 'JFxr2k6DeDQ';
@@ -24,8 +25,8 @@ const HERO_VIDEO = 'JFxr2k6DeDQ';
          In the page itself (not added by script) so phones autoplay it; smaller file on small screens. -->
     <div class="hero__film" data-film aria-hidden="true">
       <video muted autoplay loop playsinline webkit-playsinline preload="auto" poster="/media/hero-montage.jpg" disablepictureinpicture disableremoteplayback tabindex="-1" data-film-video>
-        <source src="/media/hero-montage.mp4" type="video/mp4" media="(min-width: 768px)" />
-        <source src="/media/hero-montage-sm.mp4" type="video/mp4" />
+        <source src="/media/hero-montage-2.mp4" type="video/mp4" media="(min-width: 768px)" />
+        <source src="/media/hero-montage-2-sm.mp4" type="video/mp4" />
       </video>
     </div>
     <div class="hero__veil" aria-hidden="true"></div>
@@ -80,7 +81,7 @@ const HERO_VIDEO = 'JFxr2k6DeDQ';
       <div class="head" data-reveal>
         <p class="eyebrow">Twins in motion</p>
         <h2>See them at work.</h2>
-        <p class="lede mt-3">Short films of what we build: the Data Lab, twins of a village, a house and a wind farm, and the tools behind them.</p>
+        <p class="lede mt-3">Short films of what we build: a whole village in 3D, planning a new building by the rules, steering a city with your hands, the Data Lab, a house and a wind farm.</p>
       </div>
       <div class="films__grid" data-swipe>
         {films.map((f) => (

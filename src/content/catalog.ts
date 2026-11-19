@@ -75,6 +75,26 @@ const UT_GEOHUB = { label: 'University of Twente · Digital Twin Geohub', url: '
 export const items: Item[] = [
   // ---- Digital twins (live demos) ----------------------------------------------------------
   {
+    id: 'aadorp-energy-twin',
+    type: 'twin',
+    icon: 'neighbourhood',
+    title: 'Aadorp Energy Twin',
+    summary: 'The whole village of Aadorp in 3D: every home’s energy, sun, trees and street, and a planner to test what helps most.',
+    body: [
+      'Click any house to see its energy label, yearly energy use, solar panels spotted from the air and the shade its trees give. Switch layers to see carbon emissions, sun on the roofs, traffic noise, the walk to the nearest bus stop, and surface heat and greenness measured by satellite.',
+      'Then plan: select a street or draw an area, and try insulation, a heat pump or solar panels with a battery. The optimiser finds the most CO₂ saved or the most energy-poverty relief for a given budget, and the cheapest route to a gas-free village.',
+      'Every number says whether it is measured, registered or estimated, and how sure the twin is of it. Part of the Aadorp pilot.',
+    ],
+    features: ['Energy label, use and solar per home', 'Sun, shade and trees by hour and month', 'Mobility, noise and satellite heat', 'Plan insulation, heat pumps and solar', 'Optimiser: most CO₂ saved per euro', 'Routes to a gas-free village'],
+    themes: ['energy', 'renovation', 'climate', 'mobility', 'urban-planning'],
+    scale: 'neighbourhood',
+    place: 'Aadorp, the Netherlands',
+    status: 'Live',
+    demo: 'https://aadorp-energy-dt.twinlink.eu/',
+    preview: 'aadorp-energy-twin',
+    clip: { src: '/media/aadorp-energy-twin.mp4', loop: '/media/aadorp-energy-twin-loop.mp4', poster: '/media/aadorp-energy-twin.jpg' },
+  },
+  {
     id: 'ai-building-energy-twin',
     type: 'twin',
     icon: 'building',
@@ -91,6 +111,24 @@ export const items: Item[] = [
     preview: 'ai-building',
   },
   {
+    id: 'aadorp-development-planner',
+    type: 'twin',
+    icon: 'planning',
+    title: 'Aadorp Development Planner',
+    summary: 'Sketch a new building, an extra floor or a rebuild on a real Aadorp parcel, and see straight away if it fits the planning rules.',
+    body: [
+      'The village as cadastral parcels, registered building footprints (BAG) and detailed 3D buildings (LoD2.2), in 2D or 3D. Pick a parcel and try a change: place a new building and set its size, position and rotation, add a floor while keeping the original roof shape, or demolish a building and put something else in its place.',
+      'Each option is checked at once against the parcel: does it stay inside the boundary, does it overlap other buildings, and how much of the plot is built on before and after. So a resident or planner can see which ideas fit before anyone draws a permit.',
+      'A tentative prototype within the Aadorp pilot, part of the twinlink.eu Aadorp Land Administration Digital Twin project. Built by Alperen Kaya during his MSc internship at the University of Twente (ITC). The film walks through it.',
+    ],
+    features: ['Parcels, footprints and 3D buildings', 'Add a building or an extra floor', 'Demolish and rebuild', 'Instant check against the parcel and coverage'],
+    themes: ['urban-planning', 'renovation'],
+    scale: 'neighbourhood',
+    place: 'Aadorp, the Netherlands',
+    status: 'Prototype',
+    clip: { src: '/media/aadorp-development-planner.mp4', loop: '/media/aadorp-development-planner-loop.mp4', poster: '/media/aadorp-development-planner.jpg' },
+  },
+  {
     id: 'aadorp-energy-retrofit-dashboard',
     type: 'twin',
     icon: 'map',
@@ -98,15 +136,14 @@ export const items: Item[] = [
     summary: 'Aadorp on a 3D globe: pick a house and see what a retrofit could do.',
     body: [
       'Built on Cesium. Each building carries its own energy profile, so residents and the municipality can compare retrofit options side by side.',
-      'Part of the Aadorp pilot, where the village tests how a twin can help with homes, redevelopment and shared energy.',
+      'Part of the Aadorp pilot, where the village tests how a twin can help with homes, redevelopment and shared energy. The first prototype; the full Aadorp Energy Twin grew out of it.',
     ],
     features: ['Energy labels A to G per home', 'Solar potential of every roof', 'Simulate a retrofit package'],
     themes: ['energy', 'renovation', 'urban-planning'],
     scale: 'neighbourhood',
-    status: 'Pilot',
+    status: 'Earlier prototype',
     demo: 'https://kadambari-17.github.io/Cesium-Energy-Dashboard/',
     preview: 'aadorp',
-    clip: { src: '/media/aadorp-energy-twin.mp4', loop: '/media/aadorp-energy-twin-loop.mp4', poster: '/media/aadorp-energy-twin.jpg' },
   },
   {
     id: 'neighbourhood-energy-ecology-twin',
@@ -232,6 +269,22 @@ export const items: Item[] = [
     status: 'In development',
   },
 
+  {
+    id: 'airtouch-hand-gestures',
+    type: 'tool',
+    icon: 'tool',
+    title: 'AirTouch: shape a place by hand',
+    summary: 'Move, turn and raise buildings in a 3D city with your hands, using nothing but a webcam.',
+    body: [
+      'A new way to work with a twin in a meeting room or a town hall. A webcam follows your hands with MediaPipe hand tracking, and simple gestures steer the 3D city: orbit the camera, pick a building, move it, turn it and change its height.',
+      'No mouse, no controller and nothing to install for the people around the table, so residents can try a plan themselves instead of watching someone click.',
+    ],
+    features: ['Hand tracking with any webcam (MediaPipe)', 'Orbit the 3D city by hand', 'Move, turn and resize buildings', 'Works in the browser'],
+    themes: ['urban-planning'],
+    scale: 'neighbourhood',
+    status: 'Prototype',
+    clip: { src: '/media/airtouch-hand-gestures.mp4', loop: '/media/airtouch-hand-gestures-loop.mp4', poster: '/media/airtouch-hand-gestures.jpg' },
+  },
   // ---- Projects --------------------------------------------------------------------------------
   {
     id: 'aadorp-pilot',
@@ -241,10 +294,12 @@ export const items: Item[] = [
     summary: 'A Twente village testing a twin for its homes, its plans and its shared energy.',
     body: [
       'Maps, measurements and energy figures come together, so the village can weigh different futures before choosing one.',
+      'Its main result so far is the Aadorp Energy Twin: the whole village in 3D, with a planner for insulation, heat pumps and solar.',
     ],
     themes: ['energy', 'renovation', 'urban-planning'],
     scale: 'neighbourhood',
     status: 'Ongoing',
+    demo: 'https://aadorp-energy-dt.twinlink.eu/',
   },
   {
     id: 'almelo-pilot',

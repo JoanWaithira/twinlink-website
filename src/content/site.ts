@@ -95,6 +95,7 @@ export const home = {
     eyebrow: 'Lately',
     headline: 'What’s happening',
     items: [
+      { title: 'New: the Aadorp Energy Twin is live', body: 'The whole village in 3D: energy labels, sun, trees and traffic per street, and a planner that finds the most CO₂ saved for a budget. Open it and click around.', when: 'Nov 2026', status: 'New', href: 'https://aadorp-energy-dt.twinlink.eu/' },
       { title: 'twinlink.eu at the Apply AI Summit, Brussels', body: 'We are heading to the European Commission’s Apply AI Summit to talk about how AI and local digital twins can help cities and regions decide better.', when: '17 Nov 2026', status: 'Upcoming', href: 'https://digital-skills-jobs.europa.eu/en/latest/events/apply-ai-summit-2026' },
       { title: 'twinlink.eu at Smart City Expo Barcelona 2026', body: 'We joined the Smart City Expo World Congress to meet cities, researchers and technology providers working on local digital twins, AI and interoperability.', when: '3–5 Nov 2026', status: 'Attended', href: 'https://www.smartcityexpo.com/' },
       { title: 'Rakibun Athid wins the 2026 EAASI Outstanding Thesis Award', body: 'Our Digital Transformation Lead’s University of Twente research uses LiDAR, 3D building models and local digital twins for sustainable urban planning. It also won Best Paper at GeoSofia 2026.', when: '2026', status: 'Award', href: 'https://www.utwente.nl/en/itc/about-itc/news-events/2026/11/1266755/eaasi-outstanding-thesis-award-2026-for-rakibun-athid' },

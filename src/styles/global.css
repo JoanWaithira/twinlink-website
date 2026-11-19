@@ -31,6 +31,8 @@
 @layer base {
   :root { color-scheme: light; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  /* Nothing may push the page sideways (clip, unlike hidden, keeps the sticky header working). */
+  html, body { overflow-x: clip; }
   body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   h1, h2, h3 { line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; }
   h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); }
