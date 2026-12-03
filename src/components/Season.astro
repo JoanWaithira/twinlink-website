@@ -1,0 +1,53 @@
+---
+// Christmas season: a greeting strip above the header, light snow over the top of each page and
+// string lights along the footer. Only in December, decided in the visitor's browser by the inline
+// script in Base.astro (it sets <html data-season="christmas">), so the site switches itself off on
+// 1 January and on again next December without a new upload.
+// Preview any time: add ?season=christmas to the address (?season=off to hide it again).
+---
+<div class="xmas-strip" data-xmas-strip>
+  <div class="container-site xmas-strip__bar">
+    <svg class="xmas-strip__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9.2l-5 4.4 1.5 6.6L12 16.9 6.5 20.2 8 13.6 3 9.2l6.4-.8z" /></svg>
+    <p><strong>Merry Christmas and a happy <span data-xmas-year>new year</span></strong><span class="xmas-strip__more"> from the twinlink.eu team. Thank you for a year of open, shared digital twins.</span></p>
+    <button type="button" class="xmas-strip__close" data-xmas-close aria-label="Close the season’s greeting">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  </div>
+</div>
+
+<style is:global>
+  /* Everything is hidden unless the season is on. */
+  .xmas-strip, .xmas-snow, .xmas-lights { display: none; }
+  html[data-season='christmas'] .xmas-strip:not([hidden]) { display: block; }
+  html[data-season='christmas'] .xmas-snow { display: block; }
+  html[data-season='christmas'] .xmas-lights { display: block; }
+
+  :root { --xmas-red: #d42e3f; --xmas-gold: #f5c451; }
+
+  .xmas-strip { position: relative; z-index: 51; color: #fff;
+    background: linear-gradient(90deg, #7d1422, var(--xmas-red) 35%, #7d1422 70%, var(--color-navy-deep)); }
+  .xmas-strip__bar { display: flex; align-items: center; gap: 0.75rem; min-height: 2.5rem; padding-block: 0.4rem; font-size: 0.875rem; }
+  .xmas-strip p { flex: 1; margin: 0; line-height: 1.4; }
+  .xmas-strip strong { font-weight: 700; }
+  .xmas-strip__star { flex: none; width: 1.125rem; height: 1.125rem; fill: var(--xmas-gold); filter: drop-shadow(0 0 6px rgb(245 196 81 / 0.7)); }
+  @media (max-width: 39.99rem) { .xmas-strip__more { display: none; } }
+  .xmas-strip__close { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #fff; cursor: pointer; }
+  .xmas-strip__close:hover { background: rgb(255 255 255 / 0.15); }
+  .xmas-strip__close svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  /* Snow canvas, placed by lib/season.ts in the home hero and in each page header. */
+  .xmas-snow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+
+  /* String lights along the top of the footer. */
+  .xmas-lights { position: relative; height: 0; }
+  .xmas-lights__wire { position: absolute; left: 0; right: 0; top: -0.25rem; height: 1.5rem; overflow: hidden; pointer-events: none;
+    background: radial-gradient(60% 100% at 50% 0%, transparent 62%, rgb(255 255 255 / 0.25) 64%, transparent 68%) 0 -0.6rem / 3rem 1.4rem repeat-x; }
+  .xmas-lights__bulbs { position: absolute; left: 0; right: 0; top: 0.2rem; display: flex; justify-content: space-between; padding-inline: 1.5rem; pointer-events: none; }
+  .xmas-lights__bulbs i { width: 0.625rem; height: 0.875rem; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: var(--c); box-shadow: 0 0 12px 3px var(--c); animation: xmas-twinkle 2.4s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes xmas-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  @media (prefers-reduced-motion: reduce) { .xmas-lights__bulbs i { animation: none; } }
+</style>
+
+<script>
+  import '../lib/season';
+</script>

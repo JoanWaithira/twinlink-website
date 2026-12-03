@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import DemoDialog from '../components/DemoDialog.astro';
 import VideoDialog from '../components/VideoDialog.astro';
 import Intro from '../components/Intro.astro';
+import Season from '../components/Season.astro';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
@@ -32,6 +33,17 @@ const isHome = (Astro.url.pathname.replace(/\/$/, '') || '/') === '/';
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f6f9f8" />
+    <script is:inline>
+      // Christmas theme in December only, decided in the visitor's browser (no upload needed to switch it
+      // off in January). Preview: ?season=christmas, hide again: ?season=off (kept for this browser tab).
+      try {
+        var q = new URLSearchParams(location.search).get('season');
+        if (q) sessionStorage.setItem('season', q);
+        var pick = sessionStorage.getItem('season');
+        var on = pick ? pick === 'christmas' : new Date().getMonth() === 11;
+        if (on) document.documentElement.dataset.season = 'christmas';
+      } catch (e) { if (new Date().getMonth() === 11) document.documentElement.dataset.season = 'christmas'; }
+    </script>
     {isHome && (
       <script is:inline>
         // Decide before the first paint whether the logo intro plays: on every arrival and every reload,
@@ -48,6 +60,7 @@ const isHome = (Astro.url.pathname.replace(/\/$/, '') || '/') === '/';
   <body class="min-h-dvh flex flex-col">
     <a href="#main" class="sr-only">Skip to content</a>
     {isHome && <Intro />}
+    <Season />
     <Header />
     <main id="main" class="flex-1">
       <slot />
