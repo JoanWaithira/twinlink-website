@@ -15,6 +15,28 @@ if (root.dataset.season === 'christmas') {
     try { localStorage.setItem(key, '1'); } catch {}
   });
 
+  // A Santa hat on the twinlink symbol, in the header and footer logos.
+  const HAT = `<svg viewBox="0 0 100 84" aria-hidden="true"><path d="M14 64 C22 34 44 10 74 8 C84 7 92 12 90 20 C80 16 70 20 66 30 C62 42 70 54 84 64 Z" fill="#d42e3f"/><path d="M40 22 C52 14 64 12 72 13" stroke="#ff6b78" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"/><rect x="6" y="58" width="86" height="18" rx="9" fill="#fff"/><circle cx="90" cy="20" r="10" fill="#fff"/></svg>`;
+  document.querySelectorAll<HTMLElement>('.hdr__logo, .ftr__logo').forEach((link) => {
+    const img = link.querySelector('img');
+    if (!img) return;
+    link.style.position = 'relative';
+    const hat = document.createElement('span');
+    hat.className = 'xmas-hat';
+    hat.innerHTML = HAT;
+    link.append(hat);
+    // The logo image is 2172x724; its hexagon's top corner sits at about 17% across, 5% down.
+    const place = () => {
+      const w = img.clientWidth, h = img.clientHeight;
+      const size = w * 0.24;
+      hat.style.width = `${size}px`;
+      hat.style.left = `${img.offsetLeft + w * 0.17 - size * 0.46}px`;
+      hat.style.top = `${img.offsetTop + h * 0.07 - size * 0.5}px`;
+    };
+    if (img.complete) place(); else img.addEventListener('load', place);
+    new ResizeObserver(place).observe(img);
+  });
+
   // String lights along the top of the footer.
   const footer = document.querySelector('footer');
   if (footer) {
