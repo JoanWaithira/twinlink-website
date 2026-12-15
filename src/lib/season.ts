@@ -2,15 +2,13 @@
 const root = document.documentElement;
 
 if (root.dataset.season === 'christmas') {
-  const now = new Date();
-  const key = `xmas-strip-closed-${now.getFullYear()}`;
-
-  // Greeting strip: closing it is remembered for this season.
+  // Greeting strip: closing it hides it for this visit only (until the tab is closed).
+  const key = 'xmas-strip-closed';
   const strip = document.querySelector<HTMLElement>('[data-xmas-strip]');
-  try { if (localStorage.getItem(key) === '1') strip?.setAttribute('hidden', ''); } catch {}
+  try { if (sessionStorage.getItem(key) === '1') strip?.setAttribute('hidden', ''); } catch {}
   strip?.querySelector('[data-xmas-close]')?.addEventListener('click', () => {
     strip.setAttribute('hidden', '');
-    try { localStorage.setItem(key, '1'); } catch {}
+    try { sessionStorage.setItem(key, '1'); } catch {}
   });
 
   // A Santa hat on the twinlink symbol, in the header and footer logos.
