@@ -5,10 +5,8 @@ if (root.dataset.season === 'christmas') {
   const now = new Date();
   const key = `xmas-strip-closed-${now.getFullYear()}`;
 
-  // Greeting strip: the coming year, and closing it is remembered for this season.
+  // Greeting strip: closing it is remembered for this season.
   const strip = document.querySelector<HTMLElement>('[data-xmas-strip]');
-  const year = strip?.querySelector('[data-xmas-year]');
-  if (year) year.textContent = String(now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear());
   try { if (localStorage.getItem(key) === '1') strip?.setAttribute('hidden', ''); } catch {}
   strip?.querySelector('[data-xmas-close]')?.addEventListener('click', () => {
     strip.setAttribute('hidden', '');
