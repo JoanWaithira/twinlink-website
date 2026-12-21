@@ -37,13 +37,23 @@ const year = new Date().getFullYear();
         {site.org.street}<br />{site.org.postcode}<br />{site.org.country}
       </address>
     </div>
+    <div>
+      <h2 class="ftr__h">ANBI &amp; Transparency</h2>
+      <ul>
+        <li><a href="/anbi">ANBI information</a></li>
+        <li><a href="/anbi#details">Foundation details</a></li>
+        <li><a href="/anbi#board">Board &amp; remuneration</a></li>
+        <li><a href="/anbi#policy">Policy plan</a></li>
+        <li><a href="/anbi#activities">Reports &amp; finances</a></li>
+      </ul>
+    </div>
   </div>
   <div class="container-site ftr__bottom">
     <p>© {year} twinlink.eu</p>
     <p class="ftr__anbi">
       <Image src={euFlag} alt="Flag of the European Union" height={88} class="ftr__eu" loading="lazy" />
-      <!-- ANBI status (Belastingdienst); the logo is the one used on the previous twinlink.eu site. -->
-      <a href="https://anbi.belastingdienst.nl/" target="_blank" rel="noopener" class="ftr__anbi-logo" aria-label="ANBI: check our status in the Belastingdienst ANBI register"><Image src={anbiLogo} alt="ANBI – Algemeen Nut Beogende Instelling" width={120} loading="lazy" /></a>
+      <!-- ANBI status; the logo is the one used on the previous twinlink.eu site. -->
+      <a href="/anbi" class="ftr__anbi-logo" aria-label="ANBI & Transparency"><Image src={anbiLogo} alt="ANBI – Algemeen Nut Beogende Instelling" width={120} loading="lazy" /></a>
       <span>Registered ANBI · KvK {site.org.kvk} · RSIN {site.org.rsin} · PIC {site.org.pic}</span>
     </p>
   </div>
@@ -52,7 +62,8 @@ const year = new Date().getFullYear();
 <style>
   .ftr { margin-top: auto; background: var(--color-navy-deep); color: #d5e0ef; }
   .ftr__grid { display: grid; gap: 2.5rem; padding-block: 3.5rem 2.5rem; }
-  @media (min-width: 48rem) { .ftr__grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+  @media (min-width: 48rem) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { .ftr__grid { grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; gap: 2rem; } }
   .ftr__logo { display: inline-flex; padding: 0.625rem 1rem; border-radius: 0.875rem; background: #fff; }
   .ftr__logo img { height: 3rem; width: auto; }
   .ftr__tag { margin-top: 1rem; font-weight: 600; color: var(--color-green-bright); }

@@ -1,0 +1,15 @@
+---
+// One document in a text: a download link, or "to be published" with its due date (ANBI page).
+import Icon from './Icon.astro';
+interface Props { d: { title: string; note: string; href: string } }
+const { d } = Astro.props;
+---
+{d.href
+  ? <p class="docline"><a href={d.href} target="_blank" rel="noopener"><Icon name="resource" size={18} />{d.title} (PDF)</a></p>
+  : <p class="docline docline--pending"><Icon name="resource" size={18} /><span><strong>{d.title}:</strong> {d.note.charAt(0).toLowerCase() + d.note.slice(1)}.</span></p>}
+
+<style>
+  .docline { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+  .docline a { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--color-navy); }
+  .docline--pending { padding: 0.625rem 0.875rem; border-radius: 0.75rem; border: 1px dashed var(--color-line); color: var(--color-muted); font-size: 0.9375rem; }
+</style>

@@ -1,0 +1,133 @@
+---
+// ANBI & Transparency: everything the Belastingdienst asks an ANBI to publish. Content: src/content/anbi.ts.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Doc from '../components/DocLine.astro';
+import anbiLogo from '../assets/anbi-logo.png';
+import { anbi as a } from '../content/anbi';
+
+const toc = [
+  { id: 'details', label: 'Foundation details' },
+  { id: 'objective', label: 'Objective' },
+  { id: 'board', label: 'Board' },
+  { id: 'remuneration', label: 'Remuneration policy' },
+  { id: 'policy', label: 'Policy plan' },
+  { id: 'activities', label: 'Activity reports' },
+  { id: 'finances', label: 'Financial statements' },
+];
+const doc = (id: string) => a.documents.find((d) => d.id === id)!;
+---
+<Base title={a.seo.title} description={a.seo.description}>
+  <PageHead eyebrow={a.eyebrow} title={a.headline} intro={a.intro} crumbs={[{ label: 'ANBI & Transparency', href: '/anbi' }]} />
+
+  <section class="section pt-6">
+    <div class="container-site anbi">
+      <div class="anbi__body">
+        <div class="anbi__status" id="status">
+          <Image src={anbiLogo} alt="ANBI – Algemeen Nut Beogende Instelling" width={120} />
+          <p>{a.status} <a href={a.register} target="_blank" rel="noopener">Check it in the ANBI register</a>.</p>
+        </div>
+
+        <h2 id="details">Foundation details</h2>
+        <dl class="anbi__facts">
+          {a.details.map((d) => (
+            <div><dt>{d.label}</dt><dd>{d.href ? <a href={d.href}>{d.value}</a> : d.value}</dd></div>
+          ))}
+        </dl>
+
+        <h2 id="objective">Objective</h2>
+        {a.objective.map((p) => <p>{p}</p>)}
+        <blockquote lang="nl"><p>“{a.objectiveNl}”</p><cite>Statutes, article 2</cite></blockquote>
+
+        <h2 id="board">Board</h2>
+        <p>The board has at least three members, appointed for an indefinite term.</p>
+        <ul class="anbi__board">
+          {a.board.map((b) => <li><span>{b.role}</span><strong>{b.name}</strong></li>)}
+        </ul>
+        <p class="anbi__more"><a href="/team#board">Meet the board and the team<Icon name="arrow" size={16} /></a></p>
+
+        <h2 id="remuneration">Remuneration policy</h2>
+        {a.remuneration.map((p) => <p>{p}</p>)}
+
+        <h2 id="policy">Policy plan</h2>
+        <p>The main points of our policy:</p>
+        <dl class="anbi__policy">
+          {a.policy.map((p) => <div><dt>{p.title}</dt><dd>{p.body}</dd></div>)}
+        </dl>
+        <Doc d={doc('policy-plan')} />
+
+        <h2 id="activities">Activity reports</h2>
+        <p>Highlights of 2026:</p>
+        <ul class="anbi__list">{a.activities.map((x) => <li>{x}</li>)}</ul>
+        <Doc d={doc('activity-report-2026')} />
+
+        <h2 id="finances">Financial statements</h2>
+        <p>{a.financialYear}</p>
+        <Doc d={doc('financial-statements-2026')} />
+      </div>
+
+      <aside class="anbi__aside">
+        <nav aria-label="On this page">
+          <h2 class="anbi__aside-h">On this page</h2>
+          <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+        </nav>
+        <div class="anbi__docs">
+          <h2 class="anbi__aside-h">Documents</h2>
+          <ul>
+            {a.documents.map((d) => (
+              <li>{d.href
+                ? <a href={d.href} target="_blank" rel="noopener"><Icon name="resource" size={20} /><span><strong>{d.title}</strong><small>{d.note}</small></span></a>
+                : <div class="is-pending"><Icon name="resource" size={20} /><span><strong>{d.title}</strong><small>{d.note}</small></span></div>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .anbi { display: grid; gap: 2.5rem; }
+  @media (min-width: 64rem) { .anbi { grid-template-columns: minmax(0, 1fr) 20rem; gap: 4rem; align-items: start; } }
+  .anbi__body { max-width: 46rem; }
+  .anbi__body h2 { margin-top: 2.75rem; font-size: 1.5rem; scroll-margin-top: 6rem; }
+  .anbi__body > p, .anbi__body li { margin-top: 0.875rem; line-height: 1.65; }
+  .anbi__body a { color: var(--color-navy); text-underline-offset: 3px; }
+  .anbi__status { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem; border-radius: 1.25rem; background: var(--color-surface); border: 1px solid var(--color-line); }
+  .anbi__status :global(img) { flex: none; width: 5.5rem; height: auto; }
+  .anbi__status p { margin: 0; }
+  .anbi__facts { display: grid; margin: 1rem 0 0; border-top: 1px solid var(--color-line); }
+  .anbi__facts > div { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; padding-block: 0.75rem; border-bottom: 1px solid var(--color-line); }
+  @media (max-width: 39.99rem) { .anbi__facts > div { grid-template-columns: 1fr; gap: 0.125rem; } }
+  .anbi__facts dt { font-weight: 700; color: var(--color-navy); }
+  .anbi__facts dd { margin: 0; }
+  blockquote { margin: 1.25rem 0 0; padding: 1rem 1.25rem; border-left: 4px solid var(--color-green); background: var(--color-mint); border-radius: 0 0.75rem 0.75rem 0; font-style: italic; }
+  blockquote p { margin: 0; }
+  blockquote cite { display: block; margin-top: 0.5rem; font-size: 0.8125rem; font-style: normal; color: var(--color-muted); }
+  .anbi__board { display: grid; gap: 0.75rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  @media (min-width: 40rem) { .anbi__board { grid-template-columns: repeat(3, 1fr); } }
+  .anbi__board li { display: grid; gap: 0.25rem; margin: 0 !important; padding: 1rem 1.125rem; border-radius: 1rem; background: var(--color-surface); border: 1px solid var(--color-line); }
+  .anbi__board span { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; color: #08744a; }
+  .anbi__more { margin-top: 1rem; }
+  .anbi__more a { display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 600; }
+  .anbi__policy { display: grid; gap: 0.75rem; margin: 1rem 0 0; }
+  .anbi__policy > div { padding: 1rem 1.125rem; border-radius: 1rem; background: var(--color-surface); border: 1px solid var(--color-line); }
+  .anbi__policy dt { font-weight: 700; color: var(--color-navy); }
+  .anbi__policy dd { margin: 0.25rem 0 0; color: var(--color-muted); }
+  .anbi__list { padding-left: 1.25rem; }
+  .anbi__aside { display: grid; gap: 1rem; }
+  @media (min-width: 64rem) { .anbi__aside { position: sticky; top: 6rem; } }
+  .anbi__aside > * { padding: 1.5rem; border-radius: 1.25rem; background: var(--color-mint); }
+  .anbi__aside-h { font-size: 1.125rem; }
+  .anbi__aside ol { margin: 0.75rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.375rem; }
+  .anbi__aside ol a { color: var(--color-navy); text-underline-offset: 3px; }
+  .anbi__docs ul { margin: 0.75rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+  .anbi__docs a, .anbi__docs .is-pending { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 0.875rem; background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-navy); text-decoration: none; }
+  .anbi__docs a:hover { border-color: var(--color-green); }
+  .anbi__docs .is-pending { color: var(--color-muted); border-style: dashed; }
+  .anbi__docs span { display: grid; }
+  .anbi__docs small { font-size: 0.8125rem; color: var(--color-muted); }
+</style>
