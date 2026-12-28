@@ -1,3 +1,4 @@
+import { wantsDutch } from './translate';
 // Site-wide "tech" motion: scroll progress, decoding eyebrows, hero words rising in, a cursor
 // spotlight on cards and numbers that count up. Nothing here runs with reduced motion.
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,7 +17,9 @@ if (!reduce) {
   onScroll();
 
   // Hero headline: split into words that rise in one after another (after the logo intro, if any).
-  const riseWords = () => document.querySelectorAll<HTMLElement>('[data-fx-words]').forEach((el) => {
+  // In Dutch (Google Translate) the text effects stay off: they rewrite text Google has translated.
+  const dutch = wantsDutch();
+  const riseWords = () => dutch ? undefined : document.querySelectorAll<HTMLElement>('[data-fx-words]').forEach((el) => {
     const words = (el.textContent ?? '').trim().split(/\s+/);
     el.setAttribute('aria-label', words.join(' '));
     el.replaceChildren(...words.flatMap((w, i) => {
@@ -34,6 +37,7 @@ if (!reduce) {
   // Eyebrows decode from random characters when they come into view.
   const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>_';
   const decode = (el: HTMLElement) => {
+    if (dutch) return;
     const final = el.dataset.fxText ?? el.textContent ?? '';
     el.dataset.fxText = final;
     const start = performance.now();

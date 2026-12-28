@@ -19,6 +19,11 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
         <li class="hdr__nav-cta"><a href="/contact" class="btn btn--primary">Contact</a></li>
       </ul>
     </nav>
+    <!-- EN/NL switch: Dutch is a Google Translate machine translation, loaded only when NL is picked (src/lib/translate.ts). -->
+    <div class="hdr__lang notranslate" translate="no" role="group" aria-label="Language / Taal">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en" title="English">EN</button>
+      <button type="button" data-lang="nl" aria-pressed="false" lang="nl" title="Nederlands (automatische vertaling)">NL</button>
+    </div>
     <a href="/contact" class="btn btn--primary btn--sm hdr__cta">Contact</a>
     <button type="button" class="hdr__menu" aria-expanded="false" aria-controls="site-nav" data-menu>
       <Icon name="menu" class="hdr__menu-open" /><Icon name="close" class="hdr__menu-close" /><span class="sr-only">Menu</span>
@@ -43,12 +48,17 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
   /* Laptop widths: tighter links so the whole menu and Contact fit on one line. */
   @media (min-width: 64rem) and (max-width: 79.99rem) { .hdr__nav a:not(.btn) { padding: 0.5rem 0.5rem; font-size: 0.875rem; } }
   .hdr__cta { flex: none; }
+  .hdr__lang { flex: none; display: inline-flex; padding: 0.1875rem; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-surface); }
+  .hdr__lang button { min-width: 2.25rem; padding: 0.3125rem 0.5rem; border: 0; border-radius: 999px; background: transparent; color: var(--color-muted); font: inherit; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+  .hdr__lang button:hover { color: var(--color-navy); }
+  .hdr__lang button[aria-pressed='true'] { background: var(--color-navy); color: #fff; }
 
   @media (max-width: 63.99rem) {
     .hdr__bar { height: 4rem; }
     .hdr__logo-img { height: 2.25rem; }
     .hdr__cta { display: none; }
-    .hdr__menu { display: inline-flex; margin-left: auto; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-navy); cursor: pointer; }
+    .hdr__lang { margin-left: auto; }
+    .hdr__menu { display: inline-flex; margin-left: 0.5rem; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-navy); cursor: pointer; }
     .hdr__nav { position: fixed; inset: 4rem 0 auto 0; display: none; padding: 1rem 1.25rem 1.5rem; background: var(--color-paper); border-bottom: 1px solid var(--color-line); box-shadow: 0 20px 40px -20px rgb(11 31 58 / 0.25); }
     .hdr__nav[data-open] { display: block; }
     .hdr__nav ul { flex-direction: column; align-items: stretch; gap: 0.25rem; }
@@ -59,6 +69,8 @@ const active = (href: string) => path === href || path.startsWith(href + '/');
 </style>
 
 <script>
+  import { initLanguage } from '../lib/translate';
+  initLanguage();
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
