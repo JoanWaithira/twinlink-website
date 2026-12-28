@@ -42,8 +42,28 @@ export interface Item {
   source?: { label: string; url: string };
   /** Papers and project pages behind it. */
   refs?: { label: string; url?: string }[];
+  /** The people behind it (authors, builders), each shown with a LinkedIn button.
+   *  `linkedin` is a profile URL; without it the button opens a LinkedIn people search for
+   *  `search` (or the name). Use initials as printed in the paper when the full name is not known. */
+  people?: Person[];
   icon: string;
 }
+
+export interface Person { name: string; role?: string; linkedin?: string; search?: string }
+
+/** LinkedIn link for a person: their profile if known, else a LinkedIn people search. */
+export const linkedinFor = (p: Person) =>
+  p.linkedin ?? `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(p.search ?? p.name)}`;
+
+// Recurring people (University of Twente unless noted).
+const P = {
+  koeva: { name: 'Mila Koeva', search: 'Mila Koeva' },
+  nourian: { name: 'Pirouz Nourian', search: 'Pirouz Nourian' },
+  cardenas: { name: 'Iván Cárdenas', search: 'Iván Cárdenas Twente' },
+  petrova: { name: 'Dessislava Petrova-Antonova', search: 'Dessislava Petrova-Antonova' },
+};
+const lead = (p: Person, role = 'Lead author'): Person => ({ ...p, role });
+const co = (p: Person): Person => ({ ...p, role: 'Co-author' });
 
 export const types: { id: ItemType; label: string; plural: string; href: string; icon: string; intro: string }[] = [
   { id: 'twin', label: 'Digital twin', plural: 'Digital twins', href: '/digital-twins', icon: 'twin', intro: 'Working prototypes. Open one and click around.' },
@@ -112,6 +132,7 @@ export const items: Item[] = [
   },
   {
     id: 'aadorp-development-planner',
+    people: [{ name: 'Alperen Kaya', role: 'Built the prototype · MSc internship, UT ITC' }],
     type: 'twin',
     icon: 'planning',
     title: 'Aadorp Development Planner',
@@ -366,6 +387,7 @@ export const items: Item[] = [
   },
   {
     id: 'ut-waste-south-africa', type: 'project', icon: 'pilot', source: UT_GEOHUB, image: 'ut-waste-south-africa', place: 'South Africa',
+    people: [lead(P.cardenas, 'Lead author · MSc thesis'), co(P.koeva), co({ name: 'C. Davey', search: 'Davey digital twin waste South Africa' }), co(P.nourian)],
     title: 'Digital twin for waste collection (South Africa)',
     summary: 'Simulate where waste piles up, then plan the collection route around it.',
     body: ['A twin that simulates how much waste each area produces and calculates better collection routes, with a dashboard for the collection teams. The demo video walks through it. Based on Iván Cárdenas’ MSc thesis.'],
@@ -378,6 +400,7 @@ export const items: Item[] = [
   },
   {
     id: 'ut-uhi-padua', type: 'project', icon: 'climate', source: UT_GEOHUB, image: 'ut-uhi-padua', place: 'Padua, Italy',
+    people: [lead({ name: 'A. I. Sukma', search: 'Sukma University of Twente' }), co(P.koeva), co({ name: 'Diana Reckien' })],
     title: 'Urban heat island twin (Padua, Italy)',
     summary: 'Testing nature-based solutions on screen to cool down Padua.',
     body: ['A 3D city twin used to try out nature-based solutions, such as trees and green roofs, and see how much they lower the temperature in Padua. The video shows how the tool was built.'],
@@ -387,6 +410,7 @@ export const items: Item[] = [
   },
   {
     id: 'ut-uhi-enschede', type: 'project', icon: 'planning', source: UT_GEOHUB, image: 'ut-uhi-enschede', place: 'Enschede, the Netherlands',
+    people: [lead({ name: 'A. Tripathy', search: 'Tripathy University of Twente' }), co(P.koeva), co(P.cardenas), co(P.nourian)],
     title: 'Urban heat island twin (Enschede, the Netherlands)',
     summary: 'See how the shape of a new design changes heat and comfort, before it is built.',
     body: ['A planning support system that shows how design choices, such as building shape and layout, affect the environmental performance of a neighbourhood in Enschede.'],
@@ -395,6 +419,7 @@ export const items: Item[] = [
   },
   {
     id: 'ut-building-extraction', type: 'project', icon: 'building', source: UT_GEOHUB, image: 'ut-building-extraction', place: 'The Netherlands & Bulgaria',
+    people: [lead({ name: 'C. Campoverde', search: 'Campoverde University of Twente' }), co(P.koeva), co({ name: 'Claudio Persello' })],
     title: 'Automatic 3D buildings for city twins (the Netherlands & Bulgaria)',
     summary: 'Roof shapes traced from remote-sensing data, so 3D city models build themselves.',
     body: ['Finds roof planes automatically in remote-sensing data and turns them into 3D buildings, the starting point for any city twin.'],
@@ -403,6 +428,7 @@ export const items: Item[] = [
   },
   {
     id: 'ut-traffic-sofia', type: 'project', icon: 'mobility', source: UT_GEOHUB, image: 'ut-traffic-sofia', place: 'Sofia, Bulgaria',
+    people: [lead({ name: 'M. I. Wibisana', search: 'Wibisana University of Twente' }), co(P.koeva), co(P.nourian), co(P.petrova), co({ name: 'K. Karamitov', search: 'Karamitov Sofia' })],
     title: 'Digital twin for traffic (Bulgaria)',
     summary: 'LiDAR scans become a road model where traffic can be simulated.',
     body: ['A workflow that turns LiDAR data into a digital twin of the streets, ready for traffic simulation. The video shows the simulation running.'],
@@ -423,6 +449,7 @@ export const items: Item[] = [
   },
   {
     id: 'ut-walkability-sofia', type: 'project', icon: 'mobility', source: UT_GEOHUB, image: 'ut-walkability-sofia', place: 'Sofia, Bulgaria',
+    people: [lead({ name: 'D. Kumalasari', search: 'Kumalasari University of Twente' }, 'Lead author · MSc thesis'), co(P.koeva), co({ name: 'Faridaddin Vahdatikhaki' }), co(P.petrova), co({ name: 'Monika Kuffer' })],
     title: 'Generative design for walkable streets (Sofia)',
     summary: 'Let the computer propose street layouts, and keep the ones people can walk.',
     body: ['Generative design produces many possible layouts for an area of Sofia and scores how walkable each one is, as a step towards a planning twin.'],

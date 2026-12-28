@@ -108,6 +108,12 @@ const reel = videos[0].item;
               {item.place && <p class="gcard__place"><Icon name="pin" size={14} />{item.place}</p>}
               <h3 class="gcard__title"><a href={`/explore/${item.id}`}>{item.title}</a></h3>
               <p class="gcard__summary">{item.summary}</p>
+              {item.people && (
+                <p class="gcard__people"><Icon name="person" size={14} />
+                  <span translate="no">{item.people.slice(0, 2).map((p) => p.name).join(', ')}{item.people.length > 2 && ` +${item.people.length - 2}`}</span>
+                  <a href={`/explore/${item.id}#people`}>on LinkedIn</a>
+                </p>
+              )}
               <div class="gcard__actions">
                 {item.video && <button type="button" class="btn btn--green btn--sm" data-watch={item.video} data-watch-title={item.title}><Icon name="play" size={16} />Watch</button>}
                 {item.link
@@ -300,6 +306,10 @@ const reel = videos[0].item;
   .gcard__title a { text-decoration: none; }
   .gcard__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .gcard__summary { font-size: 0.9375rem; color: var(--color-muted); }
+  .gcard__people { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem; margin-top: 0.625rem; font-size: 0.8125rem; color: var(--color-ink); }
+  .gcard__people :global(svg) { color: var(--color-green); }
+  .gcard__people a { color: #0a66c2; font-weight: 700; text-decoration: none; }
+  .gcard__people a:hover { text-decoration: underline; }
   .gcard__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: 0.75rem; }
   /* Phones: compact rows. Thumbnail beside place, title and summary; buttons along the bottom. */
   @media (max-width: 39.99rem) {
@@ -319,6 +329,7 @@ const reel = videos[0].item;
     .gcard__place { grid-column: 2; font-size: 0.75rem; }
     .gcard__title { grid-column: 2; margin-top: 0.125rem; font-size: 1rem; line-height: 1.25; }
     .gcard__summary { grid-column: 2; margin-top: 0.25rem; font-size: 0.875rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .gcard__people { grid-column: 1 / -1; }
     .gcard__actions { grid-column: 1 / -1; padding-top: 0.75rem; }
   }
   .gcard__more { margin-left: auto; font-size: 0.9375rem; }
