@@ -18,7 +18,6 @@ export const anbi = {
   intro:
     'Stichting twinlink.eu is a non-profit foundation. As a public benefit organisation (Algemeen Nut Beogende Instelling, ANBI) we publish the information below, as the Dutch Tax Administration asks.',
 
-  // TO CONFIRM: ANBI status granted by the Belastingdienst (the March 2026 policy documents said "application pending").
   status: 'Registered as an ANBI by the Dutch Tax Administration (Belastingdienst).',
   register: 'https://anbi.belastingdienst.nl/',
 
