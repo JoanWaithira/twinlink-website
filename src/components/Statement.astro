@@ -3,11 +3,11 @@
 import { Image } from 'astro:assets';
 import anbiLogo from '../assets/anbi-logo.png';
 import { site } from '../content/site';
-interface Props { tone?: 'light' | 'dark'; link?: boolean }
-const { tone = 'light', link = true } = Astro.props;
+interface Props { tone?: 'light' | 'dark'; link?: boolean; logo?: boolean }
+const { tone = 'light', link = true, logo = true } = Astro.props;
 ---
 <aside class={`stmt stmt--${tone}`} aria-label="Who we are">
-  <Image src={anbiLogo} alt="ANBI – Algemeen Nut Beogende Instelling" width={120} class="stmt__logo" loading="lazy" />
+  {logo && <Image src={anbiLogo} alt="ANBI – Algemeen Nut Beogende Instelling" width={120} class="stmt__logo" loading="lazy" />}
   <p>
     <strong>{site.statement}</strong>
     {link && <> <a href="/anbi">ANBI &amp; Transparency</a></>}
