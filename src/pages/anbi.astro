@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Statement from '../components/Statement.astro';
 import Icon from '../components/Icon.astro';
 import Doc from '../components/DocLine.astro';
 import anbiLogo from '../assets/anbi-logo.png';
@@ -25,6 +26,7 @@ const doc = (id: string) => a.documents.find((d) => d.id === id)!;
   <section class="section pt-6">
     <div class="container-site anbi">
       <div class="anbi__body">
+        <Statement link={false} />
         <div class="anbi__status" id="status">
           <Image src={anbiLogo} alt="ANBI – Algemeen Nut Beogende Instelling" width={120} />
           <p>{a.status} <a href={a.register} target="_blank" rel="noopener">Check it in the ANBI register</a>.</p>
@@ -93,6 +95,7 @@ const doc = (id: string) => a.documents.find((d) => d.id === id)!;
   .anbi { display: grid; gap: 2.5rem; }
   @media (min-width: 64rem) { .anbi { grid-template-columns: minmax(0, 1fr) 20rem; gap: 4rem; align-items: start; } }
   .anbi__body { max-width: 46rem; }
+  .anbi__body > :global(.stmt) { margin-bottom: 1rem; }
   .anbi__body h2 { margin-top: 2.75rem; font-size: 1.5rem; scroll-margin-top: 6rem; }
   .anbi__body > p, .anbi__body li { margin-top: 0.875rem; line-height: 1.65; }
   .anbi__body a { color: var(--color-navy); text-underline-offset: 3px; }

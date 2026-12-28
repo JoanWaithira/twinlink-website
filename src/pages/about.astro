@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Statement from '../components/Statement.astro';
 import { Image } from 'astro:assets';
 import { about as a, home } from '../content/site';
 import { partnerLogo } from '../lib/partners';
@@ -9,6 +10,7 @@ import { partnerLogo } from '../lib/partners';
   <PageHead eyebrow={a.eyebrow} title={a.headline} intro={a.body} crumbs={[{ label: 'About', href: '/about' }]} />
   <section class="section pt-6">
     <div class="container-site">
+      <div class="mb-10"><Statement /></div>
       <ol class="why">
         {a.why.map((w, i) => (
           <li class="why__item" data-reveal>

@@ -1,0 +1,27 @@
+---
+// The organisation's status statement (independent non-profit CSO, ANBI, unpaid board), as a callout.
+import { Image } from 'astro:assets';
+import anbiLogo from '../assets/anbi-logo.png';
+import { site } from '../content/site';
+interface Props { tone?: 'light' | 'dark'; link?: boolean }
+const { tone = 'light', link = true } = Astro.props;
+---
+<aside class={`stmt stmt--${tone}`} aria-label="Who we are">
+  <Image src={anbiLogo} alt="ANBI – Algemeen Nut Beogende Instelling" width={120} class="stmt__logo" loading="lazy" />
+  <p>
+    <strong>{site.statement}</strong>
+    {link && <> <a href="/anbi">ANBI &amp; Transparency</a></>}
+  </p>
+</aside>
+<style>
+  .stmt { display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem; border-radius: 1.25rem; border-left: 5px solid var(--color-green); }
+  .stmt p { margin: 0; line-height: 1.55; }
+  .stmt strong { font-weight: 600; }
+  .stmt a { white-space: nowrap; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .stmt :global(.stmt__logo) { flex: none; width: 5rem; height: auto; border-radius: 0.5rem; background: #fff; padding: 0.25rem; }
+  .stmt--light { background: var(--color-mint); color: var(--color-ink); }
+  .stmt--light a { color: var(--color-navy); }
+  .stmt--dark { background: rgb(255 255 255 / 0.06); color: #e6eef8; border-left-color: var(--color-green-bright); }
+  .stmt--dark a { color: #fff; }
+  @media (max-width: 40rem) { .stmt { flex-direction: column; align-items: flex-start; } }
+</style>

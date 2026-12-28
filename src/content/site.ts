@@ -9,6 +9,9 @@ export const site = {
   tagline: 'Find it. Try it. Reuse it.',
   description:
     'twinlink.eu is a non-profit that collects working local digital twins, the parts they are made of and the know-how behind them, so every town can try them and reuse them.',
+  // Public status statement: shown on the home page, About, ANBI page and in the footer of every page.
+  statement:
+    'twinlink.eu is an independent, non-profit Civil Society Organisation (CSO), formally recognised in the Netherlands as a Public Benefit Organisation (ANBI), operating within the third sector at the intersection of academia, government and society. Its board members serve on an entirely voluntary and unpaid basis.',
   org: {
     legal: 'twinlink.eu', // TO CONFIRM exact legal name of the foundation
     street: 'Serpelingstraat 13',

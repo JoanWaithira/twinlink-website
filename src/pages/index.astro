@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import ItemCard from '../components/ItemCard.astro';
 // import TwinDashboard from '../components/TwinDashboard.astro'; // archived, see the twinlink OS comment below
 import Search from '../components/Search.astro';
+import Statement from '../components/Statement.astro';
 import { home as h } from '../content/site';
 import { byTheme, byType, items, themes, types } from '../content/catalog';
 import { Image } from 'astro:assets';
@@ -52,6 +53,9 @@ const HERO_VIDEO = 'JFxr2k6DeDQ';
       </div>
     </div>
   </section>
+
+  <!-- Who we are: independent non-profit CSO, ANBI, unpaid board. -->
+  <div class="container-site stmt-home"><Statement /></div>
 
   {/* ARCHIVED (Nov 2026): the twinlink OS section with the live 3D dashboard (src/components/TwinDashboard.astro,
       illustrative data). Taken off the page because the background film and "Twins in motion" now show the
@@ -537,4 +541,5 @@ const HERO_VIDEO = 'JFxr2k6DeDQ';
   .closing { display: grid; gap: 1.5rem; align-items: center; padding: 2.5rem 2rem; border-radius: 2rem; background: linear-gradient(135deg, var(--color-navy), #134a8e 60%, #0e7f6a); color: #e6eef8; }
   @media (min-width: 48rem) { .closing { grid-template-columns: 1fr auto; padding: 3.5rem; } }
   .closing h2 { color: #fff; }
+  .stmt-home { margin-block: 2rem; }
 </style>

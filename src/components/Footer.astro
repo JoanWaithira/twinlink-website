@@ -4,6 +4,7 @@ import logo from '../assets/twinlink-logo.png';
 import anbiLogo from '../assets/anbi-logo.png';
 import euFlag from '../assets/eu-flag.png';
 import Icon from './Icon.astro';
+import Statement from './Statement.astro';
 import { nav, site } from '../content/site';
 import { themes } from '../content/catalog';
 const year = new Date().getFullYear();
@@ -48,6 +49,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
   </div>
+  <div class="container-site ftr__stmt"><Statement tone="dark" /></div>
   <div class="container-site ftr__bottom">
     <p>© {year} twinlink.eu</p>
     <p class="ftr__anbi">
@@ -78,5 +80,6 @@ const year = new Date().getFullYear();
   .ftr__eu { height: 2.75rem; width: auto; border-radius: 0.25rem; }
   .ftr__anbi-logo { display: inline-flex; flex: none; }
   .ftr__anbi-logo img { height: 2.75rem; width: auto; }
+  .ftr__stmt { padding-bottom: 2rem; }
   .ftr__bottom { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding-block: 1.25rem 1.75rem; border-top: 1px solid rgb(255 255 255 / 0.1); font-size: 0.8125rem; color: #8fa3bf; }
 </style>
