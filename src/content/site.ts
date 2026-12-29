@@ -42,6 +42,8 @@ export const home = {
   hero: {
     eyebrow: 'Open local digital twins',
     headline: 'Every town shouldn’t have to build its twin from scratch.',
+    // Our own Dutch wording, used instead of Google Translate (see data-nl in src/lib/translate.ts).
+    headlineNl: 'Niet elke stad zou haar tweeling helemaal vanaf nul hoeven op te bouwen.',
     body: 'We gather working digital twins, the parts behind them and what we learned building them. Open them, try them, take what you need.',
     searchLabel: 'What are you looking for?',
     searchPlaceholder: 'Try “heat”, “solar” or “Aadorp”',

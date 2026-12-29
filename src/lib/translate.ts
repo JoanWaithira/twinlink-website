@@ -54,18 +54,27 @@ function reflect(lang: 'en' | 'nl') {
 export function initLanguage() {
   const dutch = wantsDutch();
   reflect(dutch ? 'nl' : 'en');
-  if (dutch) loadGoogle();
+  if (dutch) {
+    // Our own Dutch for key sentences: data-nl="..." replaces the text and Google leaves it alone.
+    document.querySelectorAll<HTMLElement>('[data-nl]').forEach((el) => {
+      el.textContent = el.dataset.nl!;
+      el.classList.add('notranslate');
+      el.setAttribute('translate', 'no');
+      el.lang = 'nl';
+    });
+    loadGoogle();
+  }
 
   document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((b) => {
     b.addEventListener('click', () => {
       const lang = b.dataset.lang as 'en' | 'nl';
       if (lang === (wantsDutch() ? 'nl' : 'en')) return;
       if (lang === 'nl') {
+        // Reload so the page starts in Dutch mode: text effects off (they split and rewrite text,
+        // which made Google translate word by word) and our own Dutch sentences in place.
         setCookie(true);
         reflect('nl');
-        // First switch on this page: load Google and it translates straight away. Otherwise reload.
-        if (document.getElementById('gt-script')) location.reload();
-        else loadGoogle();
+        location.reload();
       } else {
         setCookie(false);
         location.reload();
